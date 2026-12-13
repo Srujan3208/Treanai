@@ -9,3 +9,10 @@ A single-file chat app that builds a local knowledge base from YouTube video tra
 
 ## Usage
 Open `playback.html` directly in a browser (works fully client-side, uses the Anthropic API for chat).
+
+
+## Portfolio
+
+Project overview, architecture notes and current implementation status: https://srujan-portfolio-dun.vercel.app/projects/modelaitrain/
+
+Author: [Srujan](https://srujan-portfolio-dun.vercel.app/srujan/)
