@@ -1,18 +1,28 @@
 # Modelaitrain — Playback
 
-A single-file chat app that builds a local knowledge base from YouTube video transcripts you paste in, then answers questions and generates app/website code grounded in what it's learned.
+A browser-based video knowledge assistant that turns pasted YouTube transcripts into a local searchable knowledge base. Ask questions across indexed transcripts and generate code or app ideas grounded in retrieved context.
+
+## Live demo
+
+- **Application:** https://playback-dun.vercel.app/
+- **Portfolio overview:** https://srujan-portfolio-dun.vercel.app/projects/modelaitrain/
 
 ## How it works
-- Paste a video's link + transcript in the sidebar — it's automatically chunked and indexed.
-- Ask a question or ask it to build something — it retrieves the most relevant chunks across all indexed videos (keyword/TF-IDF relevance) and uses them as context for a Claude API call.
-- Everything is stored locally in the browser; no external database needed.
 
-## Usage
-Open `playback.html` directly in a browser (works fully client-side, uses the Anthropic API for chat).
+1. Paste a video link and its transcript.
+2. The app chunks and indexes transcript text locally in the browser.
+3. Ask questions; keyword/TF-IDF retrieval selects relevant chunks.
+4. The selected context is sent to the configured Claude API for a response.
 
+## Run locally
 
-## Portfolio
+Open `playback.html` in a browser. Configure required API access before using model-backed features. Never commit API keys or other secrets.
 
-Project overview, architecture notes and current implementation status: https://srujan-portfolio-dun.vercel.app/projects/modelaitrain/
+## Notes
 
-Author: [Srujan](https://srujan-portfolio-dun.vercel.app/srujan/)
+- The knowledge base is browser-local, not a hosted shared database.
+- Answers depend on the quality and completeness of the supplied transcript.
+
+## Author
+
+[Srujan](https://github.com/Srujan3208)
