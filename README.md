@@ -1,19 +1,19 @@
-# Modelaitrain — Video Knowledge Assistant
+# Trean AI — Video Knowledge Assistant
 
-A browser-based knowledge assistant that lets users build a small knowledge base from YouTube video transcripts and ask questions grounded in the supplied material.
+Trean AI is a browser-based knowledge assistant that helps users build a focused knowledge base from video transcripts and ask questions grounded in that material.
 
 ## Problem it addresses
 
-Useful information is often spread across long videos. Finding a specific explanation requires watching or searching through the content manually. Modelaitrain explores a workflow for turning transcript text into searchable context for question answering.
+Useful information is often spread across long videos. Finding a specific explanation can require watching or searching through the content manually. Trean AI explores a workflow for turning transcript text into searchable context for question answering.
 
 ## Main features
 
 - Add a video link and its transcript.
-- Split transcript text into smaller chunks.
+- Split transcript text into smaller, manageable chunks.
 - Index transcript content locally in the browser.
 - Retrieve relevant chunks using keyword / TF-IDF-style relevance.
 - Ask questions using the retrieved transcript context.
-- Generate answers through the configured Claude API.
+- Generate answers through the language-model API configured by the application.
 - Keep the knowledge base in browser-local storage rather than a hosted database.
 
 ## How it works
@@ -29,7 +29,7 @@ Question from user
           ↓
 Relevant transcript context
           ↓
-Configured Claude API
+Configured language model
           ↓
 Grounded response
 ```
@@ -41,16 +41,18 @@ Grounded response
 | HTML, CSS and JavaScript | Browser interface and client-side workflow |
 | Browser storage | Local knowledge-base persistence |
 | TF-IDF / keyword relevance | Transcript context retrieval |
-| Claude API | Language-model response generation |
+| Configured LLM API | Language-model response generation |
 
 ## Run locally
 
 Open `playback.html` in a modern browser. Configure the model API access required by the application before using AI responses. Do not commit API keys or expose private credentials in client-side code.
 
-## Live application
+## Project links
 
-- **Live demo:** https://playback-dun.vercel.app/
-- **Portfolio project page:** https://srujan-portfolio-dun.vercel.app/projects/modelaitrain/
+- **Source code:** [Trean AI on GitHub](https://github.com/Srujan3208/Treanai)
+- **Portfolio project page:** [View the project](https://srujan-portfolio-dun.vercel.app/projects/modelaitrain/)
+
+> The live application URL is intentionally omitted until the correct production deployment is verified.
 
 ## Important limitations
 
@@ -63,7 +65,7 @@ Open `playback.html` in a modern browser. Configure the model API access require
 
 - Secure server-side model proxy.
 - Better semantic retrieval and embeddings.
-- Support multiple documents and transcript sources.
+- Support for multiple documents and transcript sources.
 - Source snippets and timestamps in answers.
 - Export, import and manage knowledge collections.
 
