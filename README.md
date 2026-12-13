@@ -49,10 +49,9 @@ Open `playback.html` in a modern browser. Configure the model API access require
 
 ## Project links
 
+- **Live application:** [Trean AI](https://trean-ai.vercel.app/)
 - **Source code:** [Trean AI on GitHub](https://github.com/Srujan3208/Treanai)
 - **Portfolio project page:** [View the project](https://srujan-portfolio-dun.vercel.app/projects/modelaitrain/)
-
-> The live application URL is intentionally omitted until the correct production deployment is verified.
 
 ## Important limitations
 
