@@ -1,28 +1,72 @@
-# Modelaitrain — Playback
+# Modelaitrain — Video Knowledge Assistant
 
-A browser-based video knowledge assistant that turns pasted YouTube transcripts into a local searchable knowledge base. Ask questions across indexed transcripts and generate code or app ideas grounded in retrieved context.
+A browser-based knowledge assistant that lets users build a small knowledge base from YouTube video transcripts and ask questions grounded in the supplied material.
 
-## Live demo
+## Problem it addresses
 
-- **Application:** https://playback-dun.vercel.app/
-- **Portfolio overview:** https://srujan-portfolio-dun.vercel.app/projects/modelaitrain/
+Useful information is often spread across long videos. Finding a specific explanation requires watching or searching through the content manually. Modelaitrain explores a workflow for turning transcript text into searchable context for question answering.
+
+## Main features
+
+- Add a video link and its transcript.
+- Split transcript text into smaller chunks.
+- Index transcript content locally in the browser.
+- Retrieve relevant chunks using keyword / TF-IDF-style relevance.
+- Ask questions using the retrieved transcript context.
+- Generate answers through the configured Claude API.
+- Keep the knowledge base in browser-local storage rather than a hosted database.
 
 ## How it works
 
-1. Paste a video link and its transcript.
-2. The app chunks and indexes transcript text locally in the browser.
-3. Ask questions; keyword/TF-IDF retrieval selects relevant chunks.
-4. Retrieved context is sent to the configured Claude API.
+```text
+Video URL + pasted transcript
+          ↓
+Transcript chunking
+          ↓
+Local indexing / relevance retrieval
+          ↓
+Question from user
+          ↓
+Relevant transcript context
+          ↓
+Configured Claude API
+          ↓
+Grounded response
+```
+
+## Technology
+
+| Technology | Role |
+|---|---|
+| HTML, CSS and JavaScript | Browser interface and client-side workflow |
+| Browser storage | Local knowledge-base persistence |
+| TF-IDF / keyword relevance | Transcript context retrieval |
+| Claude API | Language-model response generation |
 
 ## Run locally
 
-Open `playback.html` in a browser. Configure required API access before using model-backed features. Never commit API keys or other secrets.
+Open `playback.html` in a modern browser. Configure the model API access required by the application before using AI responses. Do not commit API keys or expose private credentials in client-side code.
 
-## Notes
+## Live application
 
-- The knowledge base is browser-local, not a hosted shared database.
-- Answers depend on the quality and completeness of the supplied transcript.
+- **Live demo:** https://playback-dun.vercel.app/
+- **Portfolio project page:** https://srujan-portfolio-dun.vercel.app/projects/modelaitrain/
+
+## Important limitations
+
+- Users supply the transcript; this README does not claim automatic YouTube transcript extraction.
+- The knowledge base is local to the browser and is not a multi-user cloud database.
+- Response quality depends on transcript quality and retrieval relevance.
+- A production release should move secret-bearing model requests behind a secure backend.
+
+## Future improvements
+
+- Secure server-side model proxy.
+- Better semantic retrieval and embeddings.
+- Support multiple documents and transcript sources.
+- Source snippets and timestamps in answers.
+- Export, import and manage knowledge collections.
 
 ## Author
 
-[Srujan](https://github.com/Srujan3208)
+**Srujan** · [GitHub](https://github.com/Srujan3208)
