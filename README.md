@@ -12,7 +12,7 @@ A browser-based video knowledge assistant that turns pasted YouTube transcripts 
 1. Paste a video link and its transcript.
 2. The app chunks and indexes transcript text locally in the browser.
 3. Ask questions; keyword/TF-IDF retrieval selects relevant chunks.
-4. The selected context is sent to the configured Claude API for a response.
+4. Retrieved context is sent to the configured Claude API.
 
 ## Run locally
 
