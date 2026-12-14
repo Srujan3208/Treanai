@@ -1,0 +1,66 @@
+name: Deploy TREAN AI to Vercel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Deployment target
+        required: true
+        type: choice
+        options:
+          - preview
+          - production
+        default: preview
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trean-ai-vercel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      DEPLOY_ENV: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'production' && 'production' || 'preview' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel project settings
+        run: vercel pull --yes --environment="$DEPLOY_ENV" --token="$VERCEL_TOKEN"
+
+      - name: Build for Preview
+        if: env.DEPLOY_ENV == 'preview'
+        run: vercel build --token="$VERCEL_TOKEN"
+
+      - name: Build for Production
+        if: env.DEPLOY_ENV == 'production'
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy Preview
+        if: env.DEPLOY_ENV == 'preview'
+        run: vercel deploy --prebuilt --token="$VERCEL_TOKEN"
+
+      - name: Deploy Production
+        if: env.DEPLOY_ENV == 'production'
+        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
