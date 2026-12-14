@@ -79,7 +79,7 @@ function renderAssistantContent(raw:any){
      const child=React.Children.toArray(children).find(React.isValidElement) as any;
      const codeClass=child?.props?.className||"";
      const language=(codeClass.match(/language-([\\w+-]+)/)||[])[1]||"Code";
-     const codeText=String(child?.props?.children??"").replace(/\n$/,"");
+     const codeText=extractDisplayText(child?.props?.children).replace(/\n$/,"");
      return <div className="code-block"><div className="code-header"><span>{language}</span><button type="button" onClick={()=>copyTextToClipboard(codeText).catch(()=>window.alert("Could not copy code. Please select the code and copy it manually."))}><Copy/> Copy code</button></div><pre>{children}</pre></div>;
     },
     code:({className,children,...props})=><code className={className} {...props}>{children}</code>,
