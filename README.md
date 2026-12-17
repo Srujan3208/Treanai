@@ -1,3 +1,15 @@
+## Install TREAN AI on Android
+
+<a href="https://github.com/Srujan3208/Treanai/releases/download/latest/app-debug.apk"><strong>⬇ Download TREAN AI APK</strong></a>
+
+Or open the [latest Android release](https://github.com/Srujan3208/Treanai/releases/latest) on your Android phone, download `app-debug.apk`, tap it, and follow Android's install prompt. If Android asks, allow your browser to install apps from this source.
+
+**Build status:** The APK is generated automatically by GitHub Actions when Android app source changes are pushed to `main`. The direct APK link becomes available after the first successful build and release. Until then, use the [Android build workflow](https://github.com/Srujan3208/Treanai/actions/workflows/android-apk.yml) to check build status.
+
+The Android app is written in Kotlin and loads the existing TREAN AI website. It keeps the current website and Supabase backend; it does not create a separate backend or duplicate user data. An internet connection is required.
+
+---
+
 # Trean AI — Video Knowledge Assistant
 
 Trean AI is a video knowledge assistant that turns transcript content into searchable context and helps users ask questions grounded in that material.
