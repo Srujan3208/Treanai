@@ -1,0 +1,79 @@
+name: TREAN AI Android APK
+
+on:
+  push:
+    branches:
+      - release/trean-ai-recovery-routes
+    paths:
+      - "android/**"
+      - ".github/workflows/trean-android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build installable APK
+        run: gradle --no-daemon -p android assembleDebug
+
+      - name: Verify APK and calculate checksum
+        run: |
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK"
+          cp "$APK" TREAN-AI.apk
+          sha256sum TREAN-AI.apk | tee TREAN-AI.apk.sha256
+
+      - name: Upload APK build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TREAN-AI-Android-APK
+          path: |
+            TREAN-AI.apk
+            TREAN-AI.apk.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish direct APK download
+        if: github.ref == 'refs/heads/release/trean-ai-recovery-routes'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          target_commitish: release/trean-ai-recovery-routes
+          name: TREAN AI Android
+          body: |
+            TREAN AI Android APK build.
+
+            Install TREAN-AI.apk on Android 7.0 or later.
+            This Kotlin app loads the existing TREAN AI website and uses its current Supabase backend.
+            SHA-256 checksum is included as TREAN-AI.apk.sha256.
+          files: |
+            TREAN-AI.apk
+            TREAN-AI.apk.sha256
+          overwrite_files: true
+          make_latest: true
+          generate_release_notes: false
