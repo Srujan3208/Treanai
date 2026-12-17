@@ -1,34 +1,152 @@
 # TREAN AI
 
-## Android app — Kotlin
+**Your AI workspace, available on Android.**
 
-**[⬇ Download TREAN AI for Android](https://github.com/Srujan3208/Treanai/releases/download/android-latest/TREAN-AI.apk)**
+TREAN AI is an Android application built with **Kotlin**. It brings the existing TREAN AI web experience to Android while continuing to use the same production website and backend.
 
-The download is the installable Android package named **TREAN-AI.apk** (not the intermediate Gradle file `app-debug.apk`).
+## About the Android app
 
-### Install directly on your Android phone
-1. Tap the download link above.
-2. Wait for `TREAN-AI.apk` to finish downloading.
-3. Open it from Downloads and tap **Install**.
-4. If Android asks, allow your browser to install unknown apps, then return and tap Install again.
-5. Open **TREAN AI** from your app drawer.
+The Android app is a lightweight native shell around the live TREAN AI website. It does not replace the website with a second implementation, and it does not create a separate backend.
 
-[View Android release and checksum](https://github.com/Srujan3208/Treanai/releases/tag/android-latest)
+- **App name:** TREAN AI
+- **Package ID:** `ai.trean.mobile`
+- **Language:** Kotlin
+- **Minimum Android version:** Android 7.0 (API 24)
+- **Website:** https://trean-ai.vercel.app
+- **Backend:** Existing Supabase project and Edge Functions
 
-### What the app does
-- Native Android shell written in Kotlin.
-- Uses the existing TREAN AI website at https://trean-ai.vercel.app.
-- Preserves the existing website interface and Supabase backend, including authentication, Edge Functions, database, AI routing and chat history.
-- No separate database or duplicated AI backend is introduced.
-- Requires an internet connection.
+## Features
 
-### App identity
-- App label: **TREAN AI**
-- Android package: `ai.trean.mobile`
-- Minimum Android: Android 7.0 (API 24)
-- Launcher icon: TREAN AI brain mark.
+- Opens the existing TREAN AI experience without redesigning its web interface.
+- Uses the existing sign-in and authentication flow.
+- Continues to use the existing Supabase database, Edge Functions and AI-provider routing.
+- Preserves server-side chat history and application behaviour.
+- Supports Android back navigation.
+- Supports website file selection through Android's file picker.
+- Supports microphone access when the website requests audio capture and the user grants permission.
+- Uses the TREAN AI launcher identity and app name.
 
-### Build and release
-GitHub Actions builds the APK in the cloud, verifies its APK signature and SHA-256 checksum, and publishes the named `TREAN-AI.apk` release asset. The Gradle output `app-debug.apk` is an intermediate build filename; users should download the release asset above.
+The app requires an internet connection. Since the live website remains the source of truth, website updates can appear in the Android app without publishing a new APK, provided the app's native wrapper does not need to change.
 
-Android source is in `android/`.
+## Architecture
+
+```text
+TREAN AI Android App (Kotlin)
+             |
+             v
+       Android WebView
+             |
+             v
+ https://trean-ai.vercel.app
+             |
+             v
+       Existing APIs
+             |
+             v
+ Supabase Edge Functions
+             |
+       +-----+------+
+       |            |
+       v            v
+  Supabase DB   AI Providers
+```
+
+The Android app does not embed Supabase service-role credentials, AI-provider keys or other server secrets. Authentication and backend requests continue through the existing website and backend architecture.
+
+## Install on Android
+
+1. Open the APK download link at the bottom of this README.
+2. Download the file named **TREAN-AI.apk**.
+3. Open the downloaded file from your phone's Downloads folder.
+4. Tap **Install**.
+5. If Android displays an installation permission prompt, allow your browser or file manager to install apps, then return to the installer.
+6. Launch **TREAN AI** from your app drawer.
+
+Only install APKs from the official TREAN AI GitHub release.
+
+## Build the APK
+
+The Android project is located in the `android/` directory.
+
+### Build locally
+
+1. Install Android Studio and Android SDK Platform 35.
+2. Open the `android/` directory as an existing Android Studio project.
+3. Allow Gradle sync to complete.
+4. Run **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
+
+The Gradle debug output is normally generated at:
+
+`android/app/build/outputs/apk/debug/app-debug.apk`
+
+For distribution, use the named APK asset attached to the GitHub release rather than renaming an arbitrary build output.
+
+### Automated cloud build
+
+GitHub Actions builds the Android project on a hosted runner. The workflow:
+
+1. Checks out the Android source.
+2. Configures the JDK and Android SDK.
+3. Builds the APK with Gradle.
+4. Verifies the APK signature.
+5. Generates a SHA-256 checksum.
+6. Publishes the APK and checksum as release assets.
+
+Workflow file: `.github/workflows/trean-android-apk.yml`
+
+## Security and privacy
+
+- Network traffic uses HTTPS; cleartext traffic is disabled.
+- No Supabase service-role key or AI-provider secret is packaged in the APK.
+- WebView file access is restricted.
+- File selection is handled by Android's system picker.
+- Microphone permission is requested only when the website asks for audio capture.
+- External websites are opened outside the app; TREAN AI and its required Supabase services remain available in the app.
+
+## Troubleshooting
+
+**Android shows “App not installed”**
+- Confirm the download completed successfully.
+- Make sure the APK is compatible with your Android version.
+- If an existing installation was signed with a different certificate, Android may require uninstalling the old version before installing the new one. Uninstalling can remove app-local data.
+
+**The app opens but shows a connection error**
+- Check your internet connection.
+- Open https://trean-ai.vercel.app in your browser to check whether the website is reachable.
+- Try again after the website is available.
+
+**The app icon does not update**
+- Confirm that the latest APK build completed and that you installed the newest release.
+- Android launchers may cache icons; restarting the launcher or phone can refresh the displayed icon.
+
+## Project structure
+
+```text
+android/
+  app/
+    src/main/
+      AndroidManifest.xml
+      java/ai/trean/mobile/
+        MainActivity.kt
+      res/
+  build.gradle.kts
+  settings.gradle.kts
+
+.github/
+  workflows/
+    trean-android-apk.yml
+```
+
+## Official project links
+
+- Website: https://trean-ai.vercel.app
+- Source repository: https://github.com/Srujan3208/Treanai
+- Android build workflow: https://github.com/Srujan3208/Treanai/actions/workflows/trean-android-apk.yml
+- Releases and checksums: https://github.com/Srujan3208/Treanai/releases/tag/android-latest
+
+---
+
+## Download TREAN AI for Android
+
+**[⬇️ DOWNLOAD TREAN-AI.apk](https://github.com/Srujan3208/Treanai/releases/download/android-latest/TREAN-AI.apk)**
+
