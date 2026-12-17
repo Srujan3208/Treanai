@@ -1,31 +1,34 @@
-# Modelaitrain — Playback
+# TREAN AI
 
-A single-file chat app that builds a local knowledge base from YouTube video transcripts you paste in, then answers questions and generates app/website code grounded in what it's learned.
+## Android app — Kotlin
 
-## How it works
-- Paste a video's link + transcript in the sidebar — it's automatically chunked and indexed.
-- Ask a question or ask it to build something — it retrieves the most relevant chunks across all indexed videos (keyword/TF-IDF relevance) and uses them as context for a Claude API call.
-- Everything is stored locally in the browser; no external database needed.
+**[⬇ Download TREAN AI for Android](https://github.com/Srujan3208/Treanai/releases/download/android-latest/TREAN-AI.apk)**
 
-## Usage
-Open `playback.html` directly in a browser (works fully client-side, uses the Anthropic API for chat).
+The download is the installable Android package named **TREAN-AI.apk** (not the intermediate Gradle file `app-debug.apk`).
 
-## TREAN AI Android app (Kotlin)
+### Install directly on your Android phone
+1. Tap the download link above.
+2. Wait for `TREAN-AI.apk` to finish downloading.
+3. Open it from Downloads and tap **Install**.
+4. If Android asks, allow your browser to install unknown apps, then return and tap Install again.
+5. Open **TREAN AI** from your app drawer.
 
-**[Download and install TREAN AI APK](https://github.com/Srujan3208/Treanai/releases/download/android-latest/TREAN-AI.apk)**
+[View Android release and checksum](https://github.com/Srujan3208/Treanai/releases/tag/android-latest)
 
-[View all Android releases](https://github.com/Srujan3208/Treanai/releases)
+### What the app does
+- Native Android shell written in Kotlin.
+- Uses the existing TREAN AI website at https://trean-ai.vercel.app.
+- Preserves the existing website interface and Supabase backend, including authentication, Edge Functions, database, AI routing and chat history.
+- No separate database or duplicated AI backend is introduced.
+- Requires an internet connection.
 
-The Android application is written in Kotlin and opens the production TREAN AI website inside a secure Android WebView. It keeps the existing website UI and uses the same Supabase authentication, Edge Functions, database, AI providers and chat history. No second backend is created.
+### App identity
+- App label: **TREAN AI**
+- Android package: `ai.trean.mobile`
+- Minimum Android: Android 7.0 (API 24)
+- Launcher icon: TREAN AI brain mark.
 
-### Install on Android
-1. Open the **Download and install TREAN AI APK** link on your Android phone.
-2. Download `TREAN-AI.apk`.
-3. Open the downloaded file and tap **Install**.
-4. If Android prompts you, allow your browser to install apps from this source.
-5. Launch **TREAN AI**.
+### Build and release
+GitHub Actions builds the APK in the cloud, verifies its APK signature and SHA-256 checksum, and publishes the named `TREAN-AI.apk` release asset. The Gradle output `app-debug.apk` is an intermediate build filename; users should download the release asset above.
 
-The app requires an internet connection. Website updates are served from the live website.
-
-### Android source and build
-The Kotlin project is in `android/`. GitHub Actions builds and verifies the APK, then publishes the direct APK and SHA-256 checksum to the Android Releases page.
+Android source is in `android/`.
