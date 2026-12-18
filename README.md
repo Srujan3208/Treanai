@@ -4,6 +4,42 @@
 
 TREAN AI is an Android application built with **Kotlin**. It brings the existing TREAN AI web experience to Android while continuing to use the same production website and backend.
 
+## What is TREAN AI?
+
+**TREAN AI is a personal AI-powered learning and knowledge workspace.** Its purpose is to help people turn educational content they watch into knowledge they can understand, question, revisit and organize.
+
+Instead of treating a video as something you watch once and forget, TREAN AI connects learning sources, AI conversations, summaries and saved concepts in one workspace. The product is built around its guiding idea:
+
+> **Learn · Connect · Remember**
+
+### The problem TREAN AI addresses
+
+Useful explanations are spread across long videos, playlists and other learning resources. Finding a specific concept again, understanding a difficult section, keeping useful notes and connecting ideas across sources can take time.
+
+TREAN AI brings these learning activities together. It helps users move from a learning source to an explanation, from an explanation to a saved concept, and from a saved concept to future questions.
+
+### Core product capabilities
+
+- **Learn from video:** Add a YouTube video URL and start a learning workflow. TREAN AI retrieves available video metadata and transcript content for processing.
+- **Understand the material:** Use AI chat to ask questions, request explanations and explore the material. When a video context is selected, the conversation can be grounded in that learning source.
+- **Create useful summaries:** Review generated summaries and revisit the important ideas without searching through the full source again.
+- **Build a personal knowledge base:** Extracted learning concepts and processed content can be organized into a searchable library.
+- **Ask about saved knowledge:** Open a saved knowledge item in chat and ask TREAN AI to explain it, give examples or answer follow-up questions.
+- **Keep learning organized:** Access learning sources, summaries, knowledge items, chat history, profile and settings from one workspace.
+- **Continue over time:** Signed-in users can return to their saved conversations and learning material, subject to the application's existing account and data access rules.
+
+### How TREAN AI works
+
+1. **Add a source** — provide a learning video URL.
+2. **Prepare the learning material** — the processing workflow retrieves available metadata and transcript content, then prepares content for summaries and knowledge retrieval.
+3. **Explore with AI** — ask questions in chat and investigate concepts from the source.
+4. **Save what matters** — keep summaries and extracted concepts in your knowledge library.
+5. **Return and build on it** — search saved material, revisit conversations and ask further questions.
+
+### Who it is for
+
+TREAN AI is designed for students, self-learners, developers and anyone who learns through educational videos and wants a more organized way to understand and retain useful information. It is a learning workspace, not a replacement for the original video, course or educator.
+
 ## About the Android app
 
 The Android app is a lightweight native shell around the live TREAN AI website. It does not replace the website with a second implementation, and it does not create a separate backend.
