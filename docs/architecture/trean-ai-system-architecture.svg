@@ -34,7 +34,7 @@
 
 <!-- clients -->
 <rect x="60" y="195" width="1680" height="190" class="panel"/>
-<text x="92" y="235" class="eyebrow">01 · EXPERIENCE & CLIENT LAYER</text>
+<text x="92" y="235" class="eyebrow">01 · EXPERIENCE &amp; CLIENT LAYER</text>
 <rect x="95" y="260" width="280" height="95" class="node"/>
 <text x="122" y="297" class="h">Learner</text><text x="122" y="328" class="p">Student · Self-learner</text>
 <rect x="430" y="260" width="440" height="95" class="node"/>
@@ -45,9 +45,9 @@
 <text x="1340" y="297" class="h">Product workspace</text><text x="1340" y="328" class="p">Chat · Learn · Library · History</text>
 <path d="M375 307H420" class="flow"/><path d="M870 307H915" class="flow"/><path d="M1255 307H1300" class="flow"/>
 
-<!-- hosting & auth -->
+<!-- hosting &amp; auth -->
 <rect x="60" y="420" width="1680" height="180" class="panel"/>
-<text x="92" y="460" class="eyebrow">02 · DELIVERY, IDENTITY & API ACCESS</text>
+<text x="92" y="460" class="eyebrow">02 · DELIVERY, IDENTITY &amp; API ACCESS</text>
 <rect x="95" y="485" width="330" height="85" class="infra"/>
 <text x="122" y="520" class="h">Vercel platform</text><text x="122" y="548" class="p">Next.js build · Hosting · HTTPS</text>
 <rect x="500" y="485" width="330" height="85" class="data"/>
@@ -63,7 +63,7 @@
 <rect x="60" y="635" width="1680" height="240" class="panel"/>
 <text x="92" y="675" class="eyebrow">03 · SUPABASE SERVERLESS APPLICATION LAYER</text>
 <rect x="95" y="705" width="390" height="125" class="data"/>
-<text x="123" y="745" class="h">Chat & agent services</text>
+<text x="123" y="745" class="h">Chat &amp; agent services</text>
 <text x="123" y="777" class="p">trean-chat · trean-agent-orchestrator</text>
 <text x="123" y="805" class="p">Model routing · response fallback</text>
 <rect x="530" y="705" width="390" height="125" class="data"/>
@@ -75,7 +75,7 @@
 <text x="993" y="777" class="p">create-learning-task</text>
 <text x="993" y="805" class="p">learning-task-worker</text>
 <rect x="1340" y="705" width="360" height="125" class="data"/>
-<text x="1368" y="745" class="h">Embedding & operations</text>
+<text x="1368" y="745" class="h">Embedding &amp; operations</text>
 <text x="1368" y="777" class="p">trean-embedding-service</text>
 <text x="1368" y="805" class="p">backfill · health · audit</text>
 <path d="M665 570V695" class="flowT"/>
@@ -83,23 +83,23 @@
 
 <!-- pipeline -->
 <rect x="60" y="910" width="820" height="300" class="panel"/>
-<text x="92" y="950" class="eyebrow">04A · VIDEO & KNOWLEDGE INGESTION PIPELINE</text>
+<text x="92" y="950" class="eyebrow">04A · VIDEO &amp; KNOWLEDGE INGESTION PIPELINE</text>
 <rect x="95" y="985" width="220" height="82" class="node"/>
 <text x="118" y="1018" class="h">Source URL</text><text x="118" y="1046" class="p">YouTube / learning content</text>
 <rect x="350" y="985" width="220" height="82" class="node"/>
-<text x="373" y="1018" class="h">Metadata & transcript</text><text x="373" y="1046" class="p">Available source text</text>
+<text x="373" y="1018" class="h">Metadata &amp; transcript</text><text x="373" y="1046" class="p">Available source text</text>
 <rect x="605" y="985" width="235" height="82" class="node"/>
-<text x="628" y="1018" class="h">Normalize & chunk</text><text x="628" y="1046" class="p">Prepare learning units</text>
+<text x="628" y="1018" class="h">Normalize &amp; chunk</text><text x="628" y="1046" class="p">Prepare learning units</text>
 <path d="M315 1026H340" class="flow"/><path d="M570 1026H595" class="flow"/>
 <rect x="185" y="1100" width="260" height="78" class="ai"/>
 <text x="210" y="1133" class="h">Generate embeddings</text><text x="210" y="1160" class="p">Semantic vectors</text>
 <rect x="510" y="1100" width="300" height="78" class="node"/>
-<text x="535" y="1133" class="h">Summaries & concepts</text><text x="535" y="1160" class="p">Reusable learning outputs</text>
+<text x="535" y="1133" class="h">Summaries &amp; concepts</text><text x="535" y="1160" class="p">Reusable learning outputs</text>
 <path d="M720 1067V1084H315V1090" class="flowB"/><path d="M720 1067V1084H660V1090" class="flow"/>
 
 <!-- RAG / chat -->
 <rect x="920" y="910" width="820" height="300" class="panel"/>
-<text x="952" y="950" class="eyebrow">04B · AI CHAT & RETRIEVAL-AUGMENTED GENERATION</text>
+<text x="952" y="950" class="eyebrow">04B · AI CHAT &amp; RETRIEVAL-AUGMENTED GENERATION</text>
 <rect x="955" y="985" width="220" height="82" class="node"/>
 <text x="978" y="1018" class="h">User question</text><text x="978" y="1046" class="p">Chat + selected context</text>
 <rect x="1210" y="985" width="220" height="82" class="ai"/>
@@ -110,12 +110,12 @@
 <rect x="1090" y="1100" width="260" height="78" class="ai"/>
 <text x="1115" y="1133" class="h">LLM generation</text><text x="1115" y="1160" class="p">Provider routing / fallback</text>
 <rect x="1400" y="1100" width="300" height="78" class="node"/>
-<text x="1425" y="1133" class="h">Answer & persistence</text><text x="1425" y="1160" class="p">Stream / save chat message</text>
+<text x="1425" y="1133" class="h">Answer &amp; persistence</text><text x="1425" y="1160" class="p">Stream / save chat message</text>
 <path d="M1575 1067V1084H1220V1090" class="flowB"/><path d="M1350 1139H1390" class="flow"/>
 
 <!-- data + providers -->
 <rect x="60" y="1240" width="1680" height="170" class="panel"/>
-<text x="92" y="1280" class="eyebrow">05 · DATA, MODEL PROVIDERS & OPERATIONS</text>
+<text x="92" y="1280" class="eyebrow">05 · DATA, MODEL PROVIDERS &amp; OPERATIONS</text>
 <rect x="95" y="1310" width="380" height="75" class="data"/>
 <text x="120" y="1342" class="h">Supabase PostgreSQL</text><text x="120" y="1368" class="p">Profiles · chats · sources · tasks · knowledge</text>
 <rect x="515" y="1310" width="330" height="75" class="data"/>
@@ -123,7 +123,7 @@
 <rect x="885" y="1310" width="380" height="75" class="ai"/>
 <text x="910" y="1342" class="h">Model providers</text><text x="910" y="1368" class="p">Groq · OpenRouter · Gemini · NVIDIA · others*</text>
 <rect x="1305" y="1310" width="395" height="75" class="infra"/>
-<text x="1330" y="1342" class="h">Operations & security</text><text x="1330" y="1368" class="p">Health probes · secrets · RLS · audit</text>
+<text x="1330" y="1342" class="h">Operations &amp; security</text><text x="1330" y="1368" class="p">Health probes · secrets · RLS · audit</text>
 <path d="M310 1178V1225H285V1300" class="flowT dash"/>
 <path d="M660 1178V1225H680V1300" class="flowT dash"/>
 <path d="M1220 1178V1225H1075V1300" class="flowB dash"/>
