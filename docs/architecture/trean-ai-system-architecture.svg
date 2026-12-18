@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+<title id="title">TREAN AI — Main System Architecture</title>
+<desc id="desc">Architecture diagram showing users, Next.js web client, Supabase authentication and data services, Edge Functions, video learning pipeline, RAG retrieval, language and embedding providers, Vercel hosting, Cloudflare optional edge gateway, and Kotlin Android WebView app.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B0A14"/><stop offset="1" stop-color="#151027"/></linearGradient>
+  <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#5B35B5"/></linearGradient>
+  <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0F766E"/><stop offset="1" stop-color="#115E59"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".28"/></filter>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#A78BFA"/></marker>
+  <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5EEAD4"/></marker>
+  <style>
+    .h{font:700 31px Inter,Arial,sans-serif;fill:#F5F3FF}.sub{font:400 15px Inter,Arial,sans-serif;fill:#AAA3C2}
+    .layer{font:700 15px Inter,Arial,sans-serif;letter-spacing:2px;fill:#BBA7FF}
+    .boxh{font:700 19px Inter,Arial,sans-serif;fill:#F7F4FF}.body{font:400 14px Inter,Arial,sans-serif;fill:#C8C1D9}
+    .tiny{font:600 12px Inter,Arial,sans-serif;fill:#A79DBE;letter-spacing:.7px}
+    .node{fill:#19152A;stroke:#59448A;stroke-width:1.5;rx:17;filter:url(#shadow)}
+    .node2{fill:#122522;stroke:#26796F;stroke-width:1.5;rx:17;filter:url(#shadow)}
+    .line{fill:none;stroke:#A78BFA;stroke-width:2.5;marker-end:url(#arrow)}
+    .line2{fill:none;stroke:#5EEAD4;stroke-width:2.5;marker-end:url(#arrowTeal)}
+    .dash{stroke-dasharray:8 7}
+  </style>
+</defs>
+<rect width="1600" height="1120" fill="url(#bg)"/>
+<circle cx="1400" cy="120" r="230" fill="#6D28D9" opacity=".08"/><circle cx="170" cy="900" r="260" fill="#0D9488" opacity=".06"/>
+<text x="70" y="66" class="tiny">PRODUCT &amp; ENGINEERING / SYSTEM DESIGN</text>
+<text x="70" y="112" class="h">TREAN AI — Main System Architecture</text>
+<text x="70" y="143" class="sub">A connected learning workspace: source ingestion → knowledge processing → retrieval → AI-assisted understanding</text>
+
+<!-- user layer -->
+<text x="70" y="204" class="layer">01  EXPERIENCE LAYER</text>
+<rect x="70" y="225" width="250" height="115" class="node"/>
+<text x="95" y="263" class="boxh">Learner</text><text x="95" y="290" class="body">Student · Self-learner</text><text x="95" y="314" class="body">Browser / Android device</text>
+<rect x="390" y="225" width="500" height="115" class="node"/>
+<text x="420" y="263" class="boxh">TREAN AI Web Application</text><text x="420" y="290" class="body">Next.js 15 · React 19 · TypeScript</text><text x="420" y="314" class="body">Chat · Video learning · Library · History · Dashboard</text>
+<rect x="960" y="225" width="260" height="115" class="node"/>
+<text x="990" y="263" class="boxh">Android Application</text><text x="990" y="290" class="body">Kotlin · Android WebView</text><text x="990" y="314" class="body">Uses the same live web app</text>
+<rect x="1290" y="225" width="240" height="115" class="node"/>
+<text x="1320" y="263" class="boxh">Vercel Hosting</text><text x="1320" y="290" class="body">Next.js deployment</text><text x="1320" y="314" class="body">Production web delivery</text>
+<path d="M320 282H382" class="line"/><path d="M960 282H898" class="line"/><path d="M890 310H1282" class="line dash"/>
+
+<!-- backend -->
+<text x="70" y="402" class="layer">02  APPLICATION BACKEND &amp; DATA</text>
+<rect x="70" y="425" width="300" height="155" class="node2"/>
+<text x="98" y="465" class="boxh">Supabase Auth</text><text x="98" y="495" class="body">User identity &amp; sessions</text><text x="98" y="520" class="body">Authenticated access</text><text x="98" y="548" class="tiny">IDENTITY &amp; ACCESS</text>
+<rect x="430" y="425" width="360" height="155" class="node2"/>
+<text x="460" y="465" class="boxh">Supabase Edge Functions</text><text x="460" y="495" class="body">trean-chat · agent orchestrator</text><text x="460" y="520" class="body">video processing · task workers</text><text x="460" y="548" class="tiny">SERVER-SIDE BUSINESS LOGIC</text>
+<rect x="850" y="425" width="300" height="155" class="node2"/>
+<text x="880" y="465" class="boxh">PostgreSQL Database</text><text x="880" y="495" class="body">Users' learning records</text><text x="880" y="520" class="body">Chats · sources · summaries</text><text x="880" y="548" class="tiny">PERSISTENT APPLICATION DATA</text>
+<rect x="1210" y="425" width="320" height="155" class="node2"/>
+<text x="1240" y="465" class="boxh">Supabase Storage</text><text x="1240" y="495" class="body">Supported uploaded files</text><text x="1240" y="520" class="body">Media and file objects</text><text x="1240" y="548" class="tiny">OBJECT STORAGE</text>
+<path d="M640 340V417" class="line"/><path d="M370 500H422" class="line2"/><path d="M790 500H842" class="line2"/><path d="M790 545H1202" class="line2 dash"/>
+
+<!-- AI / learning -->
+<text x="70" y="642" class="layer">03  LEARNING PIPELINE &amp; INTELLIGENCE</text>
+<rect x="70" y="665" width="300" height="175" class="node"/>
+<text x="98" y="705" class="boxh">Learning Source</text><text x="98" y="735" class="body">YouTube URL / content</text><text x="98" y="760" class="body">Metadata &amp; transcript</text><text x="98" y="810" class="tiny">INGESTION INPUT</text>
+<rect x="430" y="665" width="330" height="175" class="node"/>
+<text x="458" y="705" class="boxh">Content Processing</text><text x="458" y="735" class="body">Normalize · chunk · summarize</text><text x="458" y="760" class="body">Learning tasks &amp; workers</text><text x="458" y="810" class="tiny">CONTENT PREPARATION</text>
+<rect x="820" y="665" width="330" height="175" class="node"/>
+<text x="848" y="705" class="boxh">Knowledge &amp; RAG</text><text x="848" y="735" class="body">Embeddings · semantic retrieval</text><text x="848" y="760" class="body">Relevant learning context</text><text x="848" y="810" class="tiny">RETRIEVAL-AUGMENTED GENERATION</text>
+<rect x="1210" y="665" width="320" height="175" class="node"/>
+<text x="1238" y="705" class="boxh">AI Model Providers</text><text x="1238" y="735" class="body">LLM generation &amp; embeddings</text><text x="1238" y="760" class="body">Configured routing / fallback</text><text x="1238" y="810" class="tiny">EXTERNAL INFERENCE</text>
+<path d="M370 752H422" class="line"/><path d="M760 752H812" class="line"/><path d="M1150 752H1202" class="line"/>
+<path d="M610 580V657" class="line2 dash"/><path d="M1000 580V657" class="line2 dash"/><path d="M1360 580V657" class="line2 dash"/>
+
+<!-- lower infra -->
+<rect x="70" y="900" width="1460" height="145" rx="18" fill="#131020" stroke="#41345F" stroke-width="1.5"/>
+<text x="100" y="940" class="layer">04  INFRASTRUCTURE, SECURITY &amp; OPERATIONS</text>
+<text x="100" y="980" class="body">Vercel — web hosting</text>
+<text x="420" y="980" class="body">Supabase — Auth · Postgres · Storage · Edge Functions</text>
+<text x="1000" y="980" class="body">Provider secrets remain server-side</text>
+<text x="100" y="1015" class="body">Cloudflare Worker — optional edge gateway (not assumed active until endpoint and authenticated streaming are verified)</text>
+<text x="1000" y="1015" class="body">Monitoring · health checks · fallback</text>
+<text x="70" y="1082" class="tiny">Conceptual architecture based on documented application components; optional integrations are explicitly labelled.</text>
+</svg>
