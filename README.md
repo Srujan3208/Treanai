@@ -70,39 +70,15 @@ TREAN AI is organized as a web application, an authenticated backend, asynchrono
 
 ### High-level architecture
 
-The following designed system diagram shows how the user experience, backend services, learning pipeline, retrieval layer and AI providers connect.
+The complete system architecture is provided as a standalone diagram image. The image is hosted from the repository's raw content endpoint so GitHub can load it directly instead of displaying Mermaid source code.
 
-![TREAN AI main system architecture](docs/architecture/trean-ai-system-architecture.svg)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Srujan3208/Treanai/release/trean-ai-recovery-routes/docs/architecture/trean-ai-system-architecture.svg" alt="TREAN AI complete software architecture" width="100%" />
+</p>
 
-[Open the full-size architecture diagram](https://github.com/Srujan3208/Treanai/blob/release/trean-ai-recovery-routes/docs/architecture/trean-ai-system-architecture.svg)
-
-```mermaid
-flowchart TB
-    U[Student / Learner] --> UI[TREAN AI Web Client]
-    UI --> AUTH[Supabase Auth]
-    UI --> API[Authenticated API calls]
-    API --> EDGE[Supabase Edge Functions]
-
-    EDGE --> CHAT[Chat & Agent Orchestration]
-    EDGE --> INGEST[Video / Content Ingestion]
-    EDGE --> TASKS[Learning Tasks & Background Workers]
-    EDGE --> EMBED[Embedding Service]
-
-    CHAT --> RETRIEVE[Knowledge Retrieval / RAG]
-    RETRIEVE --> DB[(Supabase Postgres)]
-    RETRIEVE --> VEC[(Vector Embeddings)]
-    INGEST --> DB
-    INGEST --> STORE[Supabase Storage]
-    INGEST --> EMBED
-    TASKS --> DB
-    EMBED --> VEC
-
-    CHAT --> LLM[Configured LLM Providers]
-    EMBED --> EPROV[Configured Embedding Providers]
-    LLM --> CHAT
-    CHAT --> UI
-    DB --> UI
-```
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Srujan3208/Treanai/release/trean-ai-recovery-routes/docs/architecture/trean-ai-system-architecture.svg">Open full-size architecture diagram</a>
+</p>
 
 ### 1. Frontend and presentation layer
 
