@@ -64,30 +64,179 @@ The Android app is a lightweight native shell around the live TREAN AI website. 
 
 The app requires an internet connection. Since the live website remains the source of truth, website updates can appear in the Android app without publishing a new APK, provided the app's native wrapper does not need to change.
 
-## Architecture
+## Main TREAN AI system architecture
 
-```text
-TREAN AI Android App (Kotlin)
-             |
-             v
-       Android WebView
-             |
-             v
- https://trean-ai.vercel.app
-             |
-             v
-       Existing APIs
-             |
-             v
- Supabase Edge Functions
-             |
-       +-----+------+
-       |            |
-       v            v
-  Supabase DB   AI Providers
+TREAN AI is organized as a web application, an authenticated backend, asynchronous learning-content processing, and an AI retrieval-and-generation layer. The web client is the user-facing workspace; Supabase provides identity, persistent data and server-side functions; model providers supply language and embedding inference.
+
+### High-level architecture
+
+```mermaid
+flowchart TB
+    U[Student / Learner] --> UI[TREAN AI Web Client]
+    UI --> AUTH[Supabase Auth]
+    UI --> API[Authenticated API calls]
+    API --> EDGE[Supabase Edge Functions]
+
+    EDGE --> CHAT[Chat & Agent Orchestration]
+    EDGE --> INGEST[Video / Content Ingestion]
+    EDGE --> TASKS[Learning Tasks & Background Workers]
+    EDGE --> EMBED[Embedding Service]
+
+    CHAT --> RETRIEVE[Knowledge Retrieval / RAG]
+    RETRIEVE --> DB[(Supabase Postgres)]
+    RETRIEVE --> VEC[(Vector Embeddings)]
+    INGEST --> DB
+    INGEST --> STORE[Supabase Storage]
+    INGEST --> EMBED
+    TASKS --> DB
+    EMBED --> VEC
+
+    CHAT --> LLM[Configured LLM Providers]
+    EMBED --> EPROV[Configured Embedding Providers]
+    LLM --> CHAT
+    CHAT --> UI
+    DB --> UI
 ```
 
-The Android app does not embed Supabase service-role credentials, AI-provider keys or other server secrets. Authentication and backend requests continue through the existing website and backend architecture.
+### 1. Frontend and presentation layer
+
+- **Framework:** Next.js 15, React 19 and TypeScript.
+- **Responsibilities:** Landing experience, account screens, learning dashboard, chat workspace, video intake, summaries, knowledge base, learning sources, history, profile and settings.
+- **Client integration:** Supabase JavaScript client for authentication and authorized data access.
+- **Chat presentation:** Markdown, code highlighting, mathematical notation and rich response rendering.
+
+### 2. Identity and application data layer
+
+- **Authentication:** Supabase Auth manages user sign-in, sessions and account identity.
+- **Database:** Supabase PostgreSQL stores application records such as learning sources, chat sessions, messages, summaries, knowledge items, tasks and related metadata.
+- **Authorization:** User-scoped access and database policies protect personal records. Edge Functions that require a user session validate the caller's authorization.
+- **File storage:** Supabase Storage holds supported user-uploaded chat or learning files where the relevant workflow uses it.
+
+### 3. Backend services and Edge Functions
+
+Supabase Edge Functions form the server-side application layer. The deployed service set includes:
+
+| Function | Responsibility |
+|---|---|
+| `trean-chat` | Main chat request handling, model selection, response generation and fallback handling |
+| `trean-agent-orchestrator` | Coordinates agent-style and multi-step AI workflows |
+| `process-video` | Coordinates video intake and learning-content processing |
+| `youtube-metadata` | Retrieves available YouTube metadata |
+| `learn-content` | Processes learning material into learning outputs |
+| `create-learning-task` | Creates background learning tasks |
+| `learning-task-worker` | Executes queued learning tasks |
+| `trean-embedding-service` | Generates embeddings for supported content and queries |
+| `embedding-backfill` | Supports embedding backfill and migration operations |
+| `trean-media` | Handles supported media-related operations |
+| `backend-health` | Backend health diagnostics |
+| `ai-provider-health` | Provider availability and generation probes |
+| `ai-agent-test` | AI-agent test operations |
+| `model-audit-worker` | Model and provider audit operations |
+
+The function list describes deployed backend components; exact request contracts, triggers and enabled features depend on the corresponding function implementation and environment configuration.
+
+### 4. Learning-content ingestion pipeline
+
+The video-learning workflow is designed to move source material into reusable learning data:
+
+```mermaid
+flowchart LR
+    A[Video URL / Learning Source] --> B[Metadata Retrieval]
+    B --> C[Transcript Acquisition]
+    C --> D[Content Normalization & Chunking]
+    D --> E[Embedding Generation]
+    E --> F[(Knowledge & Vector Records)]
+    D --> G[Summary / Learning Outputs]
+    G --> H[(Supabase Database)]
+    F --> I[Searchable Learning Context]
+    H --> I
+```
+
+1. A signed-in user submits a supported learning source.
+2. The backend retrieves available source metadata and transcript content.
+3. Content is normalized and divided into chunks suitable for retrieval.
+4. The embedding service generates vector representations for supported chunks.
+5. Learning outputs and source metadata are persisted for later use.
+6. The user can revisit the source, its summaries and saved knowledge from the workspace.
+
+Processing availability depends on the source, transcript availability, worker execution and configured providers. Not every video is guaranteed to have a usable transcript.
+
+### 5. AI chat and retrieval-augmented generation
+
+The chat layer combines the user's request with relevant application context and configured AI models.
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Web as Next.js Client
+    participant Auth as Supabase Auth
+    participant Chat as trean-chat
+    participant RAG as Knowledge Retrieval
+    participant DB as Postgres / Vector Data
+    participant Model as LLM Provider
+
+    User->>Web: Submit question
+    Web->>Auth: Restore / validate session
+    Web->>Chat: Authenticated chat request
+    Chat->>RAG: Find relevant learning context
+    RAG->>DB: Retrieve permitted context
+    DB-->>RAG: Relevant chunks / records
+    RAG-->>Chat: Context
+    Chat->>Model: Prompt + context
+    Model-->>Chat: Generated response
+    Chat-->>Web: Response / stream when supported
+    Web-->>User: Render answer
+```
+
+- **Context retrieval:** Relevant stored learning material can be retrieved to support source-aware answers.
+- **Generation:** The backend selects from configured language-model providers according to its routing and fallback logic.
+- **Persistence:** Conversation sessions and messages are stored for signed-in users according to the application's data model.
+- **Resilience:** Provider fallback and health-check components help the backend respond to provider availability changes. Actual provider availability depends on valid configuration, quota and service health.
+
+### 6. Model and embedding provider layer
+
+TREAN AI uses a provider abstraction in the backend rather than embedding provider credentials in the browser or Android package. The configured provider integrations have included Groq, OpenRouter, Google Gemini, NVIDIA NIM, Cloudflare and other compatible endpoints such as FreeModel.
+
+- **Language models** generate chat answers and learning explanations.
+- **Embedding models** convert content and questions into vectors for semantic retrieval.
+- **Health checks and routing** determine which configured providers are eligible for a request.
+- **Secrets** belong in server-side environment configuration, never in public client code or the APK.
+
+The provider list is not a guarantee that every provider is currently enabled, funded or healthy. The active model and fallback order are determined by live backend configuration.
+
+### 7. Deployment and runtime
+
+- **Web hosting:** Vercel serves the Next.js application.
+- **Backend platform:** Supabase hosts PostgreSQL, Auth, Storage and Edge Functions.
+- **Optional edge gateway:** Cloudflare Worker infrastructure has been prepared for an edge-proxy role; it should be treated as optional until its public endpoint and authenticated streaming path are verified.
+- **Android:** The Kotlin app is a WebView shell that opens the production web application. It reuses the same website and backend rather than deploying a second API or database.
+
+### Main request paths
+
+| User action | Main path |
+|---|---|
+| Sign in | Android / Browser → Next.js → Supabase Auth |
+| Send a chat message | Client → authenticated `trean-chat` → retrieval and model provider → response |
+| Add a video | Client → video processing functions → metadata / transcript / chunks / embeddings → database |
+| Open saved knowledge | Client → authorized Supabase data access → knowledge item |
+| Ask about saved knowledge | Client → chat with selected knowledge context → retrieval / model → answer |
+
+## Android application architecture
+
+The Android application is a Kotlin shell around the production TREAN AI web experience. It loads the existing site in Android WebView and reuses the main system architecture above.
+
+```mermaid
+flowchart TB
+    A[Android User] --> K[TREAN AI Kotlin App]
+    K --> W[Android WebView]
+    W --> V[https://trean-ai.vercel.app]
+    V --> S[Existing Supabase Auth & APIs]
+    S --> B[Existing Edge Functions]
+    B --> D[(Existing Database / Storage)]
+    B --> M[Configured AI Providers]
+```
+
+The Android package does not contain a separate chat backend, database or provider API keys. The website remains the source of truth for the product experience.
 
 ## Install on Android
 
