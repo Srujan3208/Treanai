@@ -70,6 +70,12 @@ TREAN AI is organized as a web application, an authenticated backend, asynchrono
 
 ### High-level architecture
 
+The following designed system diagram shows how the user experience, backend services, learning pipeline, retrieval layer and AI providers connect.
+
+![TREAN AI main system architecture](docs/architecture/trean-ai-system-architecture.svg)
+
+[Open the full-size architecture diagram](https://github.com/Srujan3208/Treanai/blob/release/trean-ai-recovery-routes/docs/architecture/trean-ai-system-architecture.svg)
+
 ```mermaid
 flowchart TB
     U[Student / Learner] --> UI[TREAN AI Web Client]
