@@ -1,75 +1,133 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
-<title id="title">TREAN AI — Main System Architecture</title>
-<desc id="desc">Architecture diagram showing users, Next.js web client, Supabase authentication and data services, Edge Functions, video learning pipeline, RAG retrieval, language and embedding providers, Vercel hosting, Cloudflare optional edge gateway, and Kotlin Android WebView app.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1500" viewBox="0 0 1800 1500" role="img" aria-labelledby="title desc">
+<title id="title">TREAN AI — Complete Software Architecture</title>
+<desc id="desc">Detailed architecture of TREAN AI including browser and Kotlin Android clients, Next.js on Vercel, Supabase authentication and data, Edge Functions, video ingestion and background learning pipeline, RAG chat orchestration, model and embedding providers, security and operations.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B0A14"/><stop offset="1" stop-color="#151027"/></linearGradient>
-  <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#5B35B5"/></linearGradient>
-  <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0F766E"/><stop offset="1" stop-color="#115E59"/></linearGradient>
-  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".28"/></filter>
-  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#A78BFA"/></marker>
-  <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5EEAD4"/></marker>
-  <style>
-    .h{font:700 31px Inter,Arial,sans-serif;fill:#F5F3FF}.sub{font:400 15px Inter,Arial,sans-serif;fill:#AAA3C2}
-    .layer{font:700 15px Inter,Arial,sans-serif;letter-spacing:2px;fill:#BBA7FF}
-    .boxh{font:700 19px Inter,Arial,sans-serif;fill:#F7F4FF}.body{font:400 14px Inter,Arial,sans-serif;fill:#C8C1D9}
-    .tiny{font:600 12px Inter,Arial,sans-serif;fill:#A79DBE;letter-spacing:.7px}
-    .node{fill:#19152A;stroke:#59448A;stroke-width:1.5;rx:17;filter:url(#shadow)}
-    .node2{fill:#122522;stroke:#26796F;stroke-width:1.5;rx:17;filter:url(#shadow)}
-    .line{fill:none;stroke:#A78BFA;stroke-width:2.5;marker-end:url(#arrow)}
-    .line2{fill:none;stroke:#5EEAD4;stroke-width:2.5;marker-end:url(#arrowTeal)}
-    .dash{stroke-dasharray:8 7}
-  </style>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#080812"/><stop offset="1" stop-color="#17122B"/></linearGradient>
+ <linearGradient id="violet" x2="1" y2="1"><stop stop-color="#8158E8"/><stop offset="1" stop-color="#5130A8"/></linearGradient>
+ <linearGradient id="teal" x2="1" y2="1"><stop stop-color="#167C75"/><stop offset="1" stop-color="#104D50"/></linearGradient>
+ <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#245B9B"/><stop offset="1" stop-color="#18365E"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity=".35"/></filter>
+ <marker id="arr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#B69AFF"/></marker>
+ <marker id="arrT" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#5EEAD4"/></marker>
+ <marker id="arrB" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#75B9FF"/></marker>
+ <style>
+ .title{font:700 38px Inter,Arial,sans-serif;fill:#F8F5FF}.subtitle{font:400 18px Inter,Arial,sans-serif;fill:#B4ABC9}
+ .eyebrow{font:700 14px Inter,Arial,sans-serif;letter-spacing:2.4px;fill:#BFAAFF}
+ .h{font:700 21px Inter,Arial,sans-serif;fill:#FFF}.p{font:400 16px Inter,Arial,sans-serif;fill:#D0C9E0}
+ .small{font:600 13px Inter,Arial,sans-serif;letter-spacing:1px;fill:#A99DBF}
+ .panel{fill:#131225;stroke:#51416F;stroke-width:1.6;rx:20;filter:url(#shadow)}
+ .node{fill:#201A35;stroke:#6C55A1;stroke-width:1.4;rx:15}
+ .data{fill:#102A2A;stroke:#2B827A;stroke-width:1.5;rx:15}
+ .ai{fill:#15243A;stroke:#3E75B5;stroke-width:1.5;rx:15}
+ .infra{fill:#211D2D;stroke:#655879;stroke-width:1.4;rx:15}
+ .flow{fill:none;stroke:#B69AFF;stroke-width:3;marker-end:url(#arr)}
+ .flowT{fill:none;stroke:#5EEAD4;stroke-width:3;marker-end:url(#arrT)}
+ .flowB{fill:none;stroke:#75B9FF;stroke-width:3;marker-end:url(#arrB)}
+ .dash{stroke-dasharray:9 8}
+ </style>
 </defs>
-<rect width="1600" height="1120" fill="url(#bg)"/>
-<circle cx="1400" cy="120" r="230" fill="#6D28D9" opacity=".08"/><circle cx="170" cy="900" r="260" fill="#0D9488" opacity=".06"/>
-<text x="70" y="66" class="tiny">PRODUCT &amp; ENGINEERING / SYSTEM DESIGN</text>
-<text x="70" y="112" class="h">TREAN AI — Main System Architecture</text>
-<text x="70" y="143" class="sub">A connected learning workspace: source ingestion → knowledge processing → retrieval → AI-assisted understanding</text>
+<rect width="1800" height="1500" fill="url(#bg)"/>
+<circle cx="1600" cy="130" r="250" fill="#7547D7" opacity=".08"/><circle cx="130" cy="1330" r="280" fill="#0F9D91" opacity=".06"/>
+<text x="70" y="65" class="eyebrow">PRODUCT ENGINEERING / SYSTEM BLUEPRINT</text>
+<text x="70" y="118" class="title">TREAN AI — Complete Software Architecture</text>
+<text x="70" y="153" class="subtitle">From learning source ingestion to persistent knowledge, retrieval-augmented chat and AI-assisted understanding</text>
 
-<!-- user layer -->
-<text x="70" y="204" class="layer">01  EXPERIENCE LAYER</text>
-<rect x="70" y="225" width="250" height="115" class="node"/>
-<text x="95" y="263" class="boxh">Learner</text><text x="95" y="290" class="body">Student · Self-learner</text><text x="95" y="314" class="body">Browser / Android device</text>
-<rect x="390" y="225" width="500" height="115" class="node"/>
-<text x="420" y="263" class="boxh">TREAN AI Web Application</text><text x="420" y="290" class="body">Next.js 15 · React 19 · TypeScript</text><text x="420" y="314" class="body">Chat · Video learning · Library · History · Dashboard</text>
-<rect x="960" y="225" width="260" height="115" class="node"/>
-<text x="990" y="263" class="boxh">Android Application</text><text x="990" y="290" class="body">Kotlin · Android WebView</text><text x="990" y="314" class="body">Uses the same live web app</text>
-<rect x="1290" y="225" width="240" height="115" class="node"/>
-<text x="1320" y="263" class="boxh">Vercel Hosting</text><text x="1320" y="290" class="body">Next.js deployment</text><text x="1320" y="314" class="body">Production web delivery</text>
-<path d="M320 282H382" class="line"/><path d="M960 282H898" class="line"/><path d="M890 310H1282" class="line dash"/>
+<!-- clients -->
+<rect x="60" y="195" width="1680" height="190" class="panel"/>
+<text x="92" y="235" class="eyebrow">01 · EXPERIENCE & CLIENT LAYER</text>
+<rect x="95" y="260" width="280" height="95" class="node"/>
+<text x="122" y="297" class="h">Learner</text><text x="122" y="328" class="p">Student · Self-learner</text>
+<rect x="430" y="260" width="440" height="95" class="node"/>
+<text x="460" y="297" class="h">Web application</text><text x="460" y="328" class="p">Next.js 15 · React 19 · TypeScript</text>
+<rect x="925" y="260" width="330" height="95" class="node"/>
+<text x="955" y="297" class="h">Android application</text><text x="955" y="328" class="p">Kotlin · Android WebView</text>
+<rect x="1310" y="260" width="390" height="95" class="infra"/>
+<text x="1340" y="297" class="h">Product workspace</text><text x="1340" y="328" class="p">Chat · Learn · Library · History</text>
+<path d="M375 307H420" class="flow"/><path d="M870 307H915" class="flow"/><path d="M1255 307H1300" class="flow"/>
 
-<!-- backend -->
-<text x="70" y="402" class="layer">02  APPLICATION BACKEND &amp; DATA</text>
-<rect x="70" y="425" width="300" height="155" class="node2"/>
-<text x="98" y="465" class="boxh">Supabase Auth</text><text x="98" y="495" class="body">User identity &amp; sessions</text><text x="98" y="520" class="body">Authenticated access</text><text x="98" y="548" class="tiny">IDENTITY &amp; ACCESS</text>
-<rect x="430" y="425" width="360" height="155" class="node2"/>
-<text x="460" y="465" class="boxh">Supabase Edge Functions</text><text x="460" y="495" class="body">trean-chat · agent orchestrator</text><text x="460" y="520" class="body">video processing · task workers</text><text x="460" y="548" class="tiny">SERVER-SIDE BUSINESS LOGIC</text>
-<rect x="850" y="425" width="300" height="155" class="node2"/>
-<text x="880" y="465" class="boxh">PostgreSQL Database</text><text x="880" y="495" class="body">Users' learning records</text><text x="880" y="520" class="body">Chats · sources · summaries</text><text x="880" y="548" class="tiny">PERSISTENT APPLICATION DATA</text>
-<rect x="1210" y="425" width="320" height="155" class="node2"/>
-<text x="1240" y="465" class="boxh">Supabase Storage</text><text x="1240" y="495" class="body">Supported uploaded files</text><text x="1240" y="520" class="body">Media and file objects</text><text x="1240" y="548" class="tiny">OBJECT STORAGE</text>
-<path d="M640 340V417" class="line"/><path d="M370 500H422" class="line2"/><path d="M790 500H842" class="line2"/><path d="M790 545H1202" class="line2 dash"/>
+<!-- hosting & auth -->
+<rect x="60" y="420" width="1680" height="180" class="panel"/>
+<text x="92" y="460" class="eyebrow">02 · DELIVERY, IDENTITY & API ACCESS</text>
+<rect x="95" y="485" width="330" height="85" class="infra"/>
+<text x="122" y="520" class="h">Vercel platform</text><text x="122" y="548" class="p">Next.js build · Hosting · HTTPS</text>
+<rect x="500" y="485" width="330" height="85" class="data"/>
+<text x="527" y="520" class="h">Supabase Auth</text><text x="527" y="548" class="p">Sign-in · Sessions · JWT</text>
+<rect x="905" y="485" width="330" height="85" class="data"/>
+<text x="932" y="520" class="h">Authorization</text><text x="932" y="548" class="p">User identity · RLS policies</text>
+<rect x="1310" y="485" width="390" height="85" class="infra"/>
+<text x="1337" y="520" class="h">Optional Cloudflare edge</text><text x="1337" y="548" class="p">Gateway / proxy · verify before use</text>
+<path d="M650 355V477" class="flow"/><path d="M830 528H895" class="flowT"/><path d="M1235 528H1300" class="flowB dash"/>
+<path d="M260 355V477" class="flow dash"/>
 
-<!-- AI / learning -->
-<text x="70" y="642" class="layer">03  LEARNING PIPELINE &amp; INTELLIGENCE</text>
-<rect x="70" y="665" width="300" height="175" class="node"/>
-<text x="98" y="705" class="boxh">Learning Source</text><text x="98" y="735" class="body">YouTube URL / content</text><text x="98" y="760" class="body">Metadata &amp; transcript</text><text x="98" y="810" class="tiny">INGESTION INPUT</text>
-<rect x="430" y="665" width="330" height="175" class="node"/>
-<text x="458" y="705" class="boxh">Content Processing</text><text x="458" y="735" class="body">Normalize · chunk · summarize</text><text x="458" y="760" class="body">Learning tasks &amp; workers</text><text x="458" y="810" class="tiny">CONTENT PREPARATION</text>
-<rect x="820" y="665" width="330" height="175" class="node"/>
-<text x="848" y="705" class="boxh">Knowledge &amp; RAG</text><text x="848" y="735" class="body">Embeddings · semantic retrieval</text><text x="848" y="760" class="body">Relevant learning context</text><text x="848" y="810" class="tiny">RETRIEVAL-AUGMENTED GENERATION</text>
-<rect x="1210" y="665" width="320" height="175" class="node"/>
-<text x="1238" y="705" class="boxh">AI Model Providers</text><text x="1238" y="735" class="body">LLM generation &amp; embeddings</text><text x="1238" y="760" class="body">Configured routing / fallback</text><text x="1238" y="810" class="tiny">EXTERNAL INFERENCE</text>
-<path d="M370 752H422" class="line"/><path d="M760 752H812" class="line"/><path d="M1150 752H1202" class="line"/>
-<path d="M610 580V657" class="line2 dash"/><path d="M1000 580V657" class="line2 dash"/><path d="M1360 580V657" class="line2 dash"/>
+<!-- backend services -->
+<rect x="60" y="635" width="1680" height="240" class="panel"/>
+<text x="92" y="675" class="eyebrow">03 · SUPABASE SERVERLESS APPLICATION LAYER</text>
+<rect x="95" y="705" width="390" height="125" class="data"/>
+<text x="123" y="745" class="h">Chat & agent services</text>
+<text x="123" y="777" class="p">trean-chat · trean-agent-orchestrator</text>
+<text x="123" y="805" class="p">Model routing · response fallback</text>
+<rect x="530" y="705" width="390" height="125" class="data"/>
+<text x="558" y="745" class="h">Learning ingestion</text>
+<text x="558" y="777" class="p">process-video · youtube-metadata</text>
+<text x="558" y="805" class="p">learn-content · trean-media</text>
+<rect x="965" y="705" width="330" height="125" class="data"/>
+<text x="993" y="745" class="h">Async task workers</text>
+<text x="993" y="777" class="p">create-learning-task</text>
+<text x="993" y="805" class="p">learning-task-worker</text>
+<rect x="1340" y="705" width="360" height="125" class="data"/>
+<text x="1368" y="745" class="h">Embedding & operations</text>
+<text x="1368" y="777" class="p">trean-embedding-service</text>
+<text x="1368" y="805" class="p">backfill · health · audit</text>
+<path d="M665 570V695" class="flowT"/>
+<path d="M485 768H520" class="flowT"/><path d="M920 768H955" class="flowT"/><path d="M1295 768H1330" class="flowT"/>
 
-<!-- lower infra -->
-<rect x="70" y="900" width="1460" height="145" rx="18" fill="#131020" stroke="#41345F" stroke-width="1.5"/>
-<text x="100" y="940" class="layer">04  INFRASTRUCTURE, SECURITY &amp; OPERATIONS</text>
-<text x="100" y="980" class="body">Vercel — web hosting</text>
-<text x="420" y="980" class="body">Supabase — Auth · Postgres · Storage · Edge Functions</text>
-<text x="1000" y="980" class="body">Provider secrets remain server-side</text>
-<text x="100" y="1015" class="body">Cloudflare Worker — optional edge gateway (not assumed active until endpoint and authenticated streaming are verified)</text>
-<text x="1000" y="1015" class="body">Monitoring · health checks · fallback</text>
-<text x="70" y="1082" class="tiny">Conceptual architecture based on documented application components; optional integrations are explicitly labelled.</text>
+<!-- pipeline -->
+<rect x="60" y="910" width="820" height="300" class="panel"/>
+<text x="92" y="950" class="eyebrow">04A · VIDEO & KNOWLEDGE INGESTION PIPELINE</text>
+<rect x="95" y="985" width="220" height="82" class="node"/>
+<text x="118" y="1018" class="h">Source URL</text><text x="118" y="1046" class="p">YouTube / learning content</text>
+<rect x="350" y="985" width="220" height="82" class="node"/>
+<text x="373" y="1018" class="h">Metadata & transcript</text><text x="373" y="1046" class="p">Available source text</text>
+<rect x="605" y="985" width="235" height="82" class="node"/>
+<text x="628" y="1018" class="h">Normalize & chunk</text><text x="628" y="1046" class="p">Prepare learning units</text>
+<path d="M315 1026H340" class="flow"/><path d="M570 1026H595" class="flow"/>
+<rect x="185" y="1100" width="260" height="78" class="ai"/>
+<text x="210" y="1133" class="h">Generate embeddings</text><text x="210" y="1160" class="p">Semantic vectors</text>
+<rect x="510" y="1100" width="300" height="78" class="node"/>
+<text x="535" y="1133" class="h">Summaries & concepts</text><text x="535" y="1160" class="p">Reusable learning outputs</text>
+<path d="M720 1067V1084H315V1090" class="flowB"/><path d="M720 1067V1084H660V1090" class="flow"/>
+
+<!-- RAG / chat -->
+<rect x="920" y="910" width="820" height="300" class="panel"/>
+<text x="952" y="950" class="eyebrow">04B · AI CHAT & RETRIEVAL-AUGMENTED GENERATION</text>
+<rect x="955" y="985" width="220" height="82" class="node"/>
+<text x="978" y="1018" class="h">User question</text><text x="978" y="1046" class="p">Chat + selected context</text>
+<rect x="1210" y="985" width="220" height="82" class="ai"/>
+<text x="1233" y="1018" class="h">Retrieve context</text><text x="1233" y="1046" class="p">Semantic / scoped search</text>
+<rect x="1465" y="985" width="235" height="82" class="ai"/>
+<text x="1488" y="1018" class="h">Prompt assembly</text><text x="1488" y="1046" class="p">Question + evidence</text>
+<path d="M1175 1026H1200" class="flow"/><path d="M1430 1026H1455" class="flowB"/>
+<rect x="1090" y="1100" width="260" height="78" class="ai"/>
+<text x="1115" y="1133" class="h">LLM generation</text><text x="1115" y="1160" class="p">Provider routing / fallback</text>
+<rect x="1400" y="1100" width="300" height="78" class="node"/>
+<text x="1425" y="1133" class="h">Answer & persistence</text><text x="1425" y="1160" class="p">Stream / save chat message</text>
+<path d="M1575 1067V1084H1220V1090" class="flowB"/><path d="M1350 1139H1390" class="flow"/>
+
+<!-- data + providers -->
+<rect x="60" y="1240" width="1680" height="170" class="panel"/>
+<text x="92" y="1280" class="eyebrow">05 · DATA, MODEL PROVIDERS & OPERATIONS</text>
+<rect x="95" y="1310" width="380" height="75" class="data"/>
+<text x="120" y="1342" class="h">Supabase PostgreSQL</text><text x="120" y="1368" class="p">Profiles · chats · sources · tasks · knowledge</text>
+<rect x="515" y="1310" width="330" height="75" class="data"/>
+<text x="540" y="1342" class="h">Supabase Storage</text><text x="540" y="1368" class="p">User files · supported media</text>
+<rect x="885" y="1310" width="380" height="75" class="ai"/>
+<text x="910" y="1342" class="h">Model providers</text><text x="910" y="1368" class="p">Groq · OpenRouter · Gemini · NVIDIA · others*</text>
+<rect x="1305" y="1310" width="395" height="75" class="infra"/>
+<text x="1330" y="1342" class="h">Operations & security</text><text x="1330" y="1368" class="p">Health probes · secrets · RLS · audit</text>
+<path d="M310 1178V1225H285V1300" class="flowT dash"/>
+<path d="M660 1178V1225H680V1300" class="flowT dash"/>
+<path d="M1220 1178V1225H1075V1300" class="flowB dash"/>
+<path d="M1540 830V895H1500V1300" class="flowT dash"/>
+<text x="70" y="1450" class="small">*Provider integrations are configuration-dependent. Cloudflare edge gateway is optional until endpoint and authenticated streaming are verified.</text>
+<text x="70" y="1476" class="small">Conceptual system view based on documented components; arrows represent logical data flow, not every network call.</text>
 </svg>
