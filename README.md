@@ -1,8 +1,12 @@
 # TREAN AI
 
-**Your AI workspace, available on Android.**
+**Your AI-powered learning and knowledge workspace.**
 
-TREAN AI is an Android application built with **Kotlin**. It brings the existing TREAN AI web experience to Android while continuing to use the same production website and backend.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Srujan3208/Treanai/251e120fdcea49211c79912055a7b2989ea15d9d/docs/product/trean-ai-product-overview.svg" alt="TREAN AI product overview showing learning dashboard, video learning, AI chat and knowledge library" width="100%" />
+</p>
+
+<p align="center"><em>Product overview illustration — feature representation, not a screenshot of the live application.</em></p>
 
 ## What is TREAN AI?
 
@@ -64,6 +68,18 @@ The Android app is a lightweight native shell around the live TREAN AI website. 
 
 The app requires an internet connection. Since the live website remains the source of truth, website updates can appear in the Android app without publishing a new APK, provided the app's native wrapper does not need to change.
 
+## Product visuals
+
+The illustration below summarizes the main product areas documented in this repository: the learning dashboard, video-based learning workflow, AI conversations and personal knowledge library.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Srujan3208/Treanai/251e120fdcea49211c79912055a7b2989ea15d9d/docs/product/trean-ai-product-overview.svg" alt="TREAN AI product feature overview" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Srujan3208/Treanai/251e120fdcea49211c79912055a7b2989ea15d9d/docs/product/trean-ai-product-overview.svg">Open full-size product overview</a>
+</p>
+
 ## Main TREAN AI system architecture
 
 TREAN AI is organized as a web application, an authenticated backend, asynchronous learning-content processing, and an AI retrieval-and-generation layer. The web client is the user-facing workspace; Supabase provides identity, persistent data and server-side functions; model providers supply language and embedding inference.
@@ -73,7 +89,7 @@ TREAN AI is organized as a web application, an authenticated backend, asynchrono
 The complete system architecture is provided as a standalone diagram image. The image is hosted from the repository's raw content endpoint so GitHub can load it directly instead of displaying Mermaid source code.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Srujan3208/Treanai/release/trean-ai-recovery-routes/docs/architecture/trean-ai-system-architecture.svg" alt="TREAN AI complete software architecture" width="100%" />
+  <img src="https://raw.githubusercontent.com/Srujan3208/Treanai/acd20ac37323c09bf9aa1f85cca2e40da8d611ba/docs/architecture/trean-ai-system-architecture.svg" alt="TREAN AI complete software architecture" width="100%" />
 </p>
 
 <p align="center">
