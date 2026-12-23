@@ -3,7 +3,7 @@
 **Your AI-powered learning and knowledge workspace.**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Srujan3208/Treanai/b8bf82de2e1bf3f54d659425f7f1652ee6be7bf9/docs/product/trean-ai-product-overview.svg" alt="TREAN AI product overview showing learning dashboard, video learning, AI chat and knowledge library" width="100%" />
+  <img src="https://raw.githubusercontent.com/Srujan3208/Treanai/5992157e89597863829327e52fd0a49e3d2a75bb/docs/product/trean-ai-product-overview.svg" alt="TREAN AI product overview showing learning dashboard, video learning, AI chat and knowledge library" width="100%" />
 </p>
 
 <p align="center"><em>Product overview illustration — feature representation, not a screenshot of the live application.</em></p>
@@ -73,11 +73,11 @@ The app requires an internet connection. Since the live website remains the sour
 The illustration below summarizes the main product areas documented in this repository: the learning dashboard, video-based learning workflow, AI conversations and personal knowledge library.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Srujan3208/Treanai/b8bf82de2e1bf3f54d659425f7f1652ee6be7bf9/docs/product/trean-ai-product-overview.svg" alt="TREAN AI product feature overview" width="100%" />
+  <img src="https://raw.githubusercontent.com/Srujan3208/Treanai/5992157e89597863829327e52fd0a49e3d2a75bb/docs/product/trean-ai-product-overview.svg" alt="TREAN AI product feature overview" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/Srujan3208/Treanai/b8bf82de2e1bf3f54d659425f7f1652ee6be7bf9/docs/product/trean-ai-product-overview.svg">Open full-size product overview</a>
+  <a href="https://raw.githubusercontent.com/Srujan3208/Treanai/5992157e89597863829327e52fd0a49e3d2a75bb/docs/product/trean-ai-product-overview.svg">Open full-size product overview</a>
 </p>
 
 ## Main TREAN AI system architecture
@@ -89,7 +89,7 @@ TREAN AI is organized as a web application, an authenticated backend, asynchrono
 The complete system architecture is provided as a standalone diagram image. The image is hosted from the repository's raw content endpoint so GitHub can load it directly instead of displaying Mermaid source code.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Srujan3208/Treanai/b8bf82de2e1bf3f54d659425f7f1652ee6be7bf9/docs/architecture/trean-ai-system-architecture.svg" alt="TREAN AI complete software architecture" width="100%" />
+  <img src="https://raw.githubusercontent.com/Srujan3208/Treanai/5992157e89597863829327e52fd0a49e3d2a75bb/docs/architecture/trean-ai-system-architecture.svg" alt="TREAN AI complete software architecture" width="100%" />
 </p>
 
 <p align="center">
